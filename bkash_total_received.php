@@ -14,6 +14,8 @@ Cash In Tk 3,260.00 from 0199999999 successful. Fee Tk 0.00. Balance Tk 0.00. Tr
  * This script will parse the first occurence of <Tk %d> from each line and then sum those
  */
 
+$texts = explode("\n", file_get_contents('messages.txt'));
+
 $amounts= array_map(function($text) {
     $matches = [];
     preg_match("/Tk ([\d\,]+)/", $text, $matches); //first occurence of /Tk <amount>/
